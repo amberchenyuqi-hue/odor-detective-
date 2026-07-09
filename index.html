@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>气味大侦探：生物传感器电信号动画</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage-panel" aria-labelledby="scene-title">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">小学生科普动画</p>
+            <h1 id="scene-title">气味大侦探</h1>
+          </div>
+          <div class="status-box" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">学习中</span>
+          </div>
+        </header>
+
+        <div class="scene-tabs" role="tablist" aria-label="选择课堂步骤">
+          <button class="scene-tab active" type="button" role="tab" aria-selected="true" data-mode="study">认识波形</button>
+          <button class="scene-tab" type="button" role="tab" aria-selected="false" data-mode="quiz">气味大侦探</button>
+          <button class="scene-tab" type="button" role="tab" aria-selected="false" data-mode="science">传感器小站</button>
+        </div>
+
+        <section class="animation-wrap" aria-label="生物传感器电信号动画">
+          <svg id="animation" viewBox="0 0 920 520" role="img" aria-labelledby="svg-title svg-desc">
+            <title id="svg-title">气味大侦探动画</title>
+            <desc id="svg-desc">演示气味分子被生物传感器识别，并变成电信号读数。</desc>
+          </svg>
+        </section>
+
+        <section class="controls game-controls" aria-label="课堂活动控制">
+          <button id="reveal-btn" class="control-btn" type="button" hidden>揭晓答案</button>
+          <button id="back-btn" class="control-btn" type="button" hidden>返回</button>
+          <label class="speed-control" for="speed-range">
+            <span>速度</span>
+            <input id="speed-range" type="range" min="0.55" max="1.8" value="1" step="0.05" />
+          </label>
+        </section>
+      </section>
+
+      <aside class="lesson-panel" aria-label="讲解卡片">
+        <div class="lesson-card">
+          <p class="lesson-kicker" id="lesson-kicker">第 1 步</p>
+          <h2 id="lesson-heading">先记住 4 种香味的波形</h2>
+          <p id="lesson-body">每一种香味都会让生物传感器产生一种不一样的电信号波形。先观察形状，再开始侦探挑战。</p>
+        </div>
+
+        <div class="fact-strip">
+          <span class="fact-label">记住</span>
+          <p id="fact-text">同一种香味通常会留下相似的“电信号指纹”。</p>
+        </div>
+
+        <div class="teacher-notes">
+          <h3>可讲给孩子听</h3>
+          <ul id="talking-points">
+            <li>先让孩子观察 4 条波形：高峰、低谷、尖峰和节奏。</li>
+            <li>不同颜色代表不同气味分子：草莓红、青草绿、桂花黄、蓝莓蓝紫。</li>
+            <li>进入气味大侦探后，先让孩子口头猜，再点“揭晓答案”。</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
