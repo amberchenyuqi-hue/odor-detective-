@@ -16,22 +16,22 @@ const NS = "http://www.w3.org/2000/svg";
 const scents = [
   {
     id: "香味1",
-    name: "草莓香",
-    color: "#e84a5f",
-    accent: "#ffd166",
+    name: "花露水",
+    color: "#19a7ce",
+    accent: "#8de3ff",
     shape: "triangle",
     hint: "一个高高的山峰后面跟着小波浪",
-    science: "草莓香分子用草莓红表示，波形表示传感器很快有了强反应，然后慢慢恢复。",
+    science: "花露水分子用清凉蓝表示，波形表示传感器很快有了强反应，然后慢慢恢复。",
     wave: (x) => Math.sin(x * 1.15) * 11 + Math.exp(-Math.pow(x - 2.2, 2) * 0.8) * -62,
   },
   {
     id: "香味2",
-    name: "青草香",
-    color: "#3fa66b",
-    accent: "#a7d948",
+    name: "茉莉花",
+    color: "#76c893",
+    accent: "#fff1a8",
     shape: "circle",
     hint: "像平稳的海浪，一上一下很整齐",
-    science: "青草香分子用青草绿表示，波形表示气味让传感器产生比较有节奏的变化。",
+    science: "茉莉花分子用茉莉绿表示，波形表示气味让传感器产生比较有节奏的变化。",
     wave: (x) => Math.sin(x * 2.1) * 31 + Math.sin(x * 0.7) * 9,
   },
   {
@@ -46,12 +46,12 @@ const scents = [
   },
   {
     id: "香味4",
-    name: "蓝莓香",
-    color: "#536dfe",
-    accent: "#8e5fd4",
+    name: "薰衣草",
+    color: "#8e5fd4",
+    accent: "#d9b8ff",
     shape: "hexagon",
     hint: "有好几个小尖峰，像连续发来的暗号",
-    science: "蓝莓香分子用蓝紫色表示，波形表示传感器收到了几次连续变化，芯片会把它们一起分析。",
+    science: "薰衣草分子用薰衣草紫表示，波形表示传感器收到了几次连续变化，芯片会把它们一起分析。",
     wave: (x) => Math.sin(x * 3.7) * 16 + Math.sin(x * 1.1) * 12 + (Math.sin(x * 8) > 0.82 ? -30 : 0),
   },
 ];
@@ -64,18 +64,18 @@ const lessons = {
     fact: "同一种香味通常会留下相似的“电信号指纹”。",
     points: [
       "先观察 4 条波形：高峰、低谷、尖峰和节奏。",
-      "不同颜色代表不同气味分子：草莓红、青草绿、桂花黄、蓝莓蓝紫。",
-      "可以让孩子闭眼回忆：草莓、青草、桂花、蓝莓各自是哪条波形。",
+      "不同颜色代表不同气味分子：花露水蓝、茉莉绿、桂花黄、薰衣草紫。",
+      "可以让孩子闭眼回忆：花露水、茉莉花、桂花、薰衣草各自是哪条波形。",
     ],
   },
   quiz: {
     number: "第 2 步",
     heading: "气味大侦探：先选未知卡片",
-    body: "进入气味大侦探后会出现 4 张未知香味卡。未知香味1是蓝莓香波形，未知香味2是草莓香波形，未知香味3是桂花香波形，未知香味4是青草香波形。小朋友先选一张，再观察波形并口头猜答案。",
+    body: "进入气味大侦探后会出现 4 张未知香味卡。未知香味1是薰衣草波形，未知香味2是花露水波形，未知香味3是桂花香波形，未知香味4是茉莉花波形。小朋友先选一张，再观察波形并口头猜答案。",
     fact: "侦探不是先知道答案，而是先拿到线索，再用记忆和比较来破案。",
     points: [
       "第一步先选未知香味1、2、3、4中的一张，不立刻显示真实名称。",
-      "第二步出现波形后，再让孩子猜草莓、青草、桂花或蓝莓。",
+      "第二步出现波形后，再让孩子猜花露水、茉莉花、桂花或薰衣草。",
       "答错也没关系，科学家也是反复比较信号来找答案。",
     ],
   },
@@ -366,8 +366,8 @@ function drawQuizMode(t) {
 
   svg.append(el("rect", { x: 626, y: 150, width: 236, height: 236, rx: 8, fill: "#fffdf8", stroke: "#d8d3c2", "stroke-width": 3, class: "soft-shadow" }));
   svg.append(text("请小侦探口头回答", 650, 204, "label"));
-  svg.append(text("它是草莓香、青草香、", 654, 252, "small-label"));
-  svg.append(text("桂花香，还是蓝莓香？", 654, 286, "small-label"));
+  svg.append(text("它是花露水、茉莉花、", 654, 252, "small-label"));
+  svg.append(text("桂花香，还是薰衣草？", 654, 286, "small-label"));
   svg.append(text("说出理由后再揭晓", 654, 340, "small-label"));
   drawSelectedAnswerMessage(false);
 }
@@ -392,10 +392,10 @@ function drawScienceMode(t) {
   drawBackground("知识小站：膜蛋白镶嵌在磷脂双分子膜上", "四个膜蛋白分别对应四种分子形状，匹配后从上到下通过");
   const scent = scents[(Math.floor(t * 0.35) + challengeIndex) % scents.length];
   const slots = [
-    { shape: "triangle", cx: 150, label: "草莓香" },
-    { shape: "circle", cx: 290, label: "青草香" },
+    { shape: "triangle", cx: 150, label: "花露水" },
+    { shape: "circle", cx: 290, label: "茉莉花" },
     { shape: "diamond", cx: 430, label: "桂花香" },
-    { shape: "hexagon", cx: 570, label: "蓝莓香" },
+    { shape: "hexagon", cx: 570, label: "薰衣草" },
   ];
   const activeSlot = slots.find((slot) => slot.shape === scent.shape);
   const cycle = (t * 0.22) % 1;
